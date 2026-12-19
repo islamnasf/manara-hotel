@@ -81,6 +81,7 @@ return [
     'rooms' => [
         'title' => 'Rooms & Suites',
         'subtitle' => 'Quiet rooms in warm finishes, looking over the city or the Haram.',
+        'one_bed' => 'One bed',
         'beds' => 'Beds',
         'capacity' => 'Sleeps',
         'size' => 'Size',

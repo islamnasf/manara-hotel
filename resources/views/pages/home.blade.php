@@ -130,7 +130,7 @@
                             <h3>{{ $room->t('name') }}</h3>
                             <div class="meta">
                                 <span><x-icon name="users" />{{ $room->adults }} {{ $room->adults == 1 ? __('ui.booking.adult') : __('ui.rooms.adults') }}</span>
-                                <span><x-icon name="bed" />{{ $room->beds }} {{ __('ui.rooms.beds') }}</span>
+                                <span><x-icon name="bed" />{{ $room->beds === 1 ? __('ui.rooms.one_bed') : $room->beds.' '.__('ui.rooms.beds') }}</span>
                                 @if ($room->size_m2)
                                     <span><x-icon name="ruler" />{{ $room->size_m2 }} {{ __('ui.rooms.unit_m2') }}</span>
                                 @endif

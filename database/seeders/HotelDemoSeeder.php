@@ -44,8 +44,8 @@ class HotelDemoSeeder extends Seeder
             'tagline_en' => 'Quiet hospitality, steps from the Haram',
             'intro_ar' => 'في قلب مكة المكرمة، وعلى مسافة قصيرة من المسجد الحرام، يجمع فندق المنارة الذهبية بين هدوء الإقامة وقُرب المكان. غرف واسعة بتشطيبات دافئة، وفريق استقبال يعمل على مدار الساعة، وتفاصيل صغيرة تصنع فرقًا كبيرًا في رحلتك.',
             'intro_en' => 'In the heart of Makkah, a short walk from the Grand Mosque, Al Manara Golden Hotel pairs calm rooms with a location that keeps the Haram close.',
-            'description_ar' => "يقع الفندق في شارع إبراهيم الخليل بحي أجياد، على بعد 350 مترًا من ساحات الحرم.\n\nيضم الفندق 51 غرفة وجناحًا موزعة على عشرة أدوار، من غرف بسرير واحد للفرد إلى غرف بستة أسرّة للمجموعات والعائلات الكبيرة. جميع الغرف معزولة صوتيًا ومجهزة بتكييف مركزي وواي فاي مجاني.",
-            'description_en' => "The hotel sits on Ibrahim Al Khalil Street in Ajyad, 350 metres from the courtyards of the Grand Mosque.\n\nFifty-one rooms and suites spread over ten floors, from a single room for one guest to six-bed rooms for groups and large families.",
+            'description_ar' => "يقع الفندق في شارع إبراهيم الخليل بحي أجياد، على بعد 350 مترًا من ساحات الحرم.\n\nيضم الفندق 51 غرفة موزعة على عشرة أدوار، من غرف بسرير واحد للفرد إلى غرف بستة أسرّة للمجموعات والعائلات الكبيرة. جميع الغرف معزولة صوتيًا ومجهزة بتكييف مركزي وواي فاي مجاني.",
+            'description_en' => "The hotel sits on Ibrahim Al Khalil Street in Ajyad, 350 metres from the courtyards of the Grand Mosque.\n\nFifty-one rooms spread over ten floors, from a single room for one guest to six-bed rooms for groups and large families.",
             'city_ar' => 'مكة المكرمة',
             'city_en' => 'Makkah',
             'address_ar' => 'شارع إبراهيم الخليل، حي أجياد، مكة المكرمة 24231',
@@ -102,19 +102,19 @@ class HotelDemoSeeder extends Seeder
         ]);
 
         $this->rooms($makkah, [
-            ['غرفة بسرير واحد', 'Single Room', 1, 1, 0, 6, 2600, 'demo/room-twin.webp', 'غرفة هادئة بسرير واحد ومكتب صغير، مناسبة للمسافر الفرد.', 'A quiet single room with a desk, made for one guest.'],
-            ['غرفة ديلوكس مزدوجة', 'Deluxe Double Room', 1, 2, 1, 14, 3900, 'demo/room-deluxe.webp', 'غرفة بسرير كينج وتشطيبات خشبية دافئة، مناسبة للزوجين.', 'A king bed with warm wood finishes, made for a couple.'],
-            ['غرفة سوبيريور بإطلالة', 'Superior Room with a View', 1, 2, 1, 8, 4750, 'demo/room-superior.webp', 'غرفة أوسع بنافذة كبيرة تطل على أضواء المدينة.', 'A wider room with a large window over the city lights.'],
-            ['جناح تنفيذي', 'Executive Suite', 1, 3, 2, 4, 7250, 'demo/room-suite.webp', 'جناح من غرفتين: غرفة نوم وصالة جلوس منفصلة.', 'A two-room suite with a separate living room.'],
-            ['غرفة توأم بسريرين', 'Twin Room', 2, 2, 1, 10, 4100, 'demo/room-twin.webp', 'سريران منفصلان، خيار عملي للأصدقاء أو الزملاء.', 'Two separate beds for friends or colleagues.'],
-            ['غرفة عائلية بثلاثة أسرّة', 'Family Room · 3 Beds', 3, 4, 2, 6, 5750, 'demo/room-family.webp', 'ثلاثة أسرّة، تتسع لأربعة أشخاص، مع مساحة للأطفال.', 'Three beds for four guests, with space for the children.'],
-            ['غرفة مجموعة بستة أسرّة', 'Group Room · 6 Beds', 6, 6, 2, 3, 8750, 'demo/room-family.webp', 'ستة أسرّة في غرفة واحدة واسعة، مناسبة للمجموعات والعائلات الكبيرة.', 'Six beds in one large room, made for groups and big families.'],
+            ['سنجل - سرير واحد', 'Single - 1 bed', 1, 1, 0, 8, 2600, 'demo/room-deluxe.webp', 'غرفة بسرير مفرد ومكتب صغير، مناسبة للمسافر اللي بيسافر لوحده.', 'A single bed with a small desk, made for one guest.'],
+            ['دبل - سريران', 'Double - 2 beds', 2, 2, 1, 14, 3900, 'demo/room-twin.webp', 'سريران في غرفة واحدة، الخيار الأنسب للزوجين أو صديقين.', 'Two beds in one room, the easy choice for a couple or two friends.'],
+            ['تريبل - 3 أسرّة', 'Triple - 3 beds', 3, 3, 1, 10, 5200, 'demo/room-family.webp', 'ثلاثة أسرّة في غرفة واسعة، مناسبة للأصدقاء أو أسرة صغيرة.', 'Three beds in a wide room, good for friends or a small family.'],
+            ['رباعية - 4 أسرّة', 'Quad - 4 beds', 4, 4, 2, 8, 6500, 'demo/room-superior.webp', 'أربعة أسرّة ومساحة جلوس، مناسبة للعائلة.', 'Four beds with a sitting area, made for a family.'],
+            ['خماسية - 5 أسرّة', 'Quint - 5 beds', 5, 5, 2, 6, 7800, 'demo/room-suite.webp', 'خمسة أسرّة في غرفة كبيرة مع حمام واسع.', 'Five beds in a large room with a wide bathroom.'],
+            ['سداسية - 6 أسرّة', 'Sextuple - 6 beds', 6, 6, 2, 5, 9100, 'demo/room-family.webp', 'ستة أسرّة في غرفة واحدة، للمجموعات والعائلات الكبيرة.', 'Six beds in one room, for groups and big families.'],
         ]);
 
         $this->rooms($madinah, [
-            ['غرفة مزدوجة', 'Double Room', 1, 2, 1, 12, 3200, 'demo/room-deluxe.webp', 'غرفة بسرير كينج، هادئة وقريبة من المسجد النبوي.', 'A quiet king room a short walk from the Prophet\'s Mosque.'],
-            ['غرفة توأم', 'Twin Room', 2, 2, 1, 8, 3450, 'demo/room-twin.webp', 'سريران منفصلان مع حمام خاص.', 'Two separate beds with a private bathroom.'],
-            ['غرفة عائلية بثلاثة أسرّة', 'Family Room · 3 Beds', 3, 4, 2, 6, 4900, 'demo/room-family.webp', 'ثلاثة أسرّة وإطلالة جانبية على المدينة.', 'Three beds with a side view over the city.'],
+            ['سنجل - سرير واحد', 'Single - 1 bed', 1, 1, 0, 10, 3200, 'demo/room-superior.webp', 'غرفة بسرير مفرد، هادئة وقريبة من المسجد النبوي.', 'A single room, quiet and close to the Prophet\'s Mosque.'],
+            ['دبل - سريران', 'Double - 2 beds', 2, 2, 1, 7, 4400, 'demo/room-twin.webp', 'سريران وحمام خاص، مناسبة للزوجين أو صديقين.', 'Two beds and a private bathroom, for a couple or two friends.'],
+            ['تريبل - 3 أسرّة', 'Triple - 3 beds', 3, 3, 1, 5, 5600, 'demo/room-family.webp', 'ثلاثة أسرّة وإطلالة جانبية على المدينة.', 'Three beds with a side view over the city.'],
+            ['رباعية - 4 أسرّة', 'Quad - 4 beds', 4, 4, 2, 4, 6800, 'demo/room-family.webp', 'أربعة أسرّة، مناسبة للعائلة الصغيرة.', 'Four beds, made for a small family.'],
         ]);
 
         $this->seasons($makkah);
@@ -137,17 +137,17 @@ class HotelDemoSeeder extends Seeder
         ]);
 
         $this->bookings($makkah, [
-            [3, -2, 1, 'فهد الدوسري', '+966500000101', 2, 0, 'confirmed', 'ar'],
-            [1, -1, 2, 'عبدالله الشمري', '+966500000102', 2, 1, 'confirmed', 'ar'],
-            [2, 4, 7, 'Mohammed Al Otaibi', '+966500000103', 2, 0, 'confirmed', 'en'],
-            [5, 9, 11, 'سارة الحربي', '+966500000104', 2, 2, 'pending', 'ar'],
-            [4, 2, 4, 'خالد القحطاني', '+966500000105', 1, 0, 'cancelled', 'ar'],
-            [6, 12, 14, 'Noura Al Harbi', '+966500000106', 4, 2, 'confirmed', 'en'],
+            [1, -2, 1, 'فهد الدوسري', '+966500000101', 2, 0, 'confirmed', 'ar'],
+            [2, -1, 2, 'عبدالله الشمري', '+966500000102', 3, 1, 'confirmed', 'ar'],
+            [3, 4, 7, 'Mohammed Al Otaibi', '+966500000103', 4, 2, 'confirmed', 'en'],
+            [4, 9, 11, 'سارة الحربي', '+966500000104', 5, 1, 'pending', 'ar'],
+            [0, 2, 4, 'خالد القحطاني', '+966500000105', 1, 0, 'cancelled', 'ar'],
+            [5, 12, 14, 'Noura Al Harbi', '+966500000106', 6, 0, 'confirmed', 'en'],
         ]);
 
         $this->bookings($madinah, [
-            [0, 1, 3, 'ماجد العنزي', '+966500000201', 2, 0, 'confirmed', 'ar'],
-            [2, 5, 8, 'Ahmed Farouk', '+966500000202', 4, 2, 'pending', 'en'],
+            [1, 1, 3, 'ماجد العنزي', '+966500000201', 2, 0, 'confirmed', 'ar'],
+            [2, 5, 8, 'Ahmed Farouk', '+966500000202', 3, 1, 'pending', 'en'],
         ]);
     }
 
@@ -162,8 +162,8 @@ class HotelDemoSeeder extends Seeder
                 'name_en' => $nameEn,
                 'description_ar' => $descAr,
                 'description_en' => $descEn,
-                'bed_ar' => $beds === 1 ? 'سرير كينج' : $beds.' أسرّة',
-                'bed_en' => $beds === 1 ? 'King bed' : $beds.' beds',
+                'bed_ar' => match (true) { $beds === 1 => 'سرير مفرد', $beds === 2 => 'سريران', default => $beds.' أسرّة' },
+                'bed_en' => match (true) { $beds === 1 => 'Single bed', $beds === 2 => 'Two beds', default => $beds.' beds' },
                 'beds' => $beds,
                 'view_ar' => 'إطلالة على المدينة',
                 'view_en' => 'City view',

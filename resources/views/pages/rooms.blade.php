@@ -59,12 +59,11 @@
                             <div>
                                 <h3>{{ $room->t('name') }}</h3>
                                 <div class="meta" style="display:flex;gap:1rem;font-size:0.84rem;color:var(--ink-mute);margin-top:0.4rem;flex-wrap:wrap">
-                                    <span><x-icon name="users" size="14" /> {{ $room->adults }} {{ $room->adults == 1 ? __('ui.booking.adult') : __('ui.rooms.adults') }} · {{ $room->children }} {{ $room->children == 1 ? __('ui.booking.child') : __('ui.rooms.children') }}</span>
-                                    <span><x-icon name="bed" size="14" /> {{ $room->beds }} {{ __('ui.rooms.beds') }}</span>
+                                    <span><x-icon name="users" size="14" /> {{ $room->adults }} {{ $room->adults == 1 ? __('ui.booking.adult') : __('ui.rooms.adults') }}@if ($room->children) · {{ $room->children }} {{ $room->children == 1 ? __('ui.booking.child') : __('ui.rooms.children') }}@endif</span>
+                                    <span><x-icon name="bed" size="14" /> {{ $room->beds === 1 ? __('ui.rooms.one_bed') : $room->beds.' '.__('ui.rooms.beds') }}</span>
                                     @if ($room->size_m2)
                                         <span><x-icon name="ruler" size="14" /> {{ $room->size_m2 }} {{ __('ui.rooms.unit_m2') }}</span>
                                     @endif
-                                    <span><x-icon name="bed" size="14" /> {{ $room->t('bed') }}</span>
                                 </div>
                             </div>
                             @if ($row['available'])

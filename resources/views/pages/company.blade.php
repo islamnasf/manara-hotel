@@ -45,7 +45,7 @@
                             <div class="foot">
                                 <div class="price">
                                     <small>{{ __('ui.rooms.from') }}</small>
-                                    <strong>{{ number_format($priceFrom[$h->id] ?? 0) }}<em>{{ __('ui.common.sar') }} / {{ __('ui.hero.per_night') }}</em></strong>
+                                    <strong>{{ number_format($priceFrom[$h->id] ?? 0) }}<em>{{ $h->currencySymbol() }} / {{ __('ui.hero.per_night') }}</em></strong>
                                 </div>
                                 <a href="{{ route('hotel.home', $h) }}" class="btn btn-outline" style="padding:0.7rem 1.2rem;font-size:0.86rem">
                                     {{ __('ui.company.visit') }}

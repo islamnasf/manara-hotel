@@ -110,7 +110,7 @@
                             </span>
                         </div>
                         <div style="font-size:0.8rem;color:#8d867a;margin-top:0.35rem">
-                            {{ number_format($room->base_price) }} {{ __('ui.common.sar') }} · {{ $room->total_units }} {{ __('dashboard.units') }} · {{ $room->size_m2 }} {{ __('ui.rooms.unit_m2') }}
+                            {{ money($room->base_price) }} · {{ $room->total_units }} {{ __('dashboard.units') }} · {{ $room->size_m2 }} {{ __('ui.rooms.unit_m2') }}
                         </div>
                         <div style="display:flex;gap:0.35rem;margin-top:0.7rem;flex-wrap:wrap">
                             <button type="button" class="dash-btn dash-btn-sm" wire:click="edit({{ $room->id }})">{{ __('ui.common.edit') }}</button>

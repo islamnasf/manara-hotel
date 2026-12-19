@@ -47,7 +47,7 @@
                     @foreach ($nextNights as $night)
                         <div style="min-width:104px;border:1px solid var(--line);border-radius:12px;padding:0.6rem 0.7rem;background:var(--surface)">
                             <div style="font-size:0.72rem;color:var(--ink-mute)">{{ $night['date']->translatedFormat('D d M') }}</div>
-                            <div style="font-size:0.95rem;margin-top:0.2rem">{{ number_format($night['price']) }} <span style="font-size:0.7rem;color:var(--ink-mute)">{{ __('ui.common.sar') }}</span></div>
+                            <div style="font-size:0.95rem;margin-top:0.2rem">{{ number_format($night['price']) }} <span style="font-size:0.7rem;color:var(--ink-mute)">{{ cur() }}</span></div>
                             @if ($night['label'])
                                 <div style="font-size:0.66rem;color:var(--gold);margin-top:0.15rem">{{ $night['label'] }}</div>
                             @endif
@@ -87,7 +87,7 @@
                                 <div class="foot">
                                     <div class="price">
                                         <small>{{ __('ui.rooms.from') }}</small>
-                                        <strong>{{ number_format($other->base_price) }}<em>{{ __('ui.common.sar') }}</em></strong>
+                                        <strong>{{ number_format($other->base_price) }}<em>{{ cur() }}</em></strong>
                                     </div>
                                     <a href="{{ route('hotel.room', ['hotel' => $hotel, 'room' => $other]) }}" class="btn btn-outline" style="padding:0.6rem 1rem;font-size:0.84rem">{{ __('ui.rooms.details') }}</a>
                                 </div>

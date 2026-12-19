@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const base = 'http://127.0.0.1:8000';
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await ctx.newPage();
+await page.goto(base + '/', { waitUntil: 'networkidle' });
+await page.click('.lang-switch');
+await page.waitForLoadState('networkidle');
+await page.addStyleTag({ content: '.reveal{opacity:1!important;transform:none!important}' });
+await page.waitForTimeout(500);
+await page.screenshot({ path: '/downloads/shots/en-company.png', fullPage: true });
+await page.goto(base + '/h/al-manara-makkah', { waitUntil: 'networkidle' });
+await page.addStyleTag({ content: '.reveal{opacity:1!important;transform:none!important}' });
+await page.waitForTimeout(600);
+await page.screenshot({ path: '/downloads/shots/en-hotel.png' });
+console.log('dir', await page.evaluate(() => document.documentElement.dir), 'lang', await page.evaluate(() => document.documentElement.lang));
+await browser.close();

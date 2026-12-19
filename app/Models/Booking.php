@@ -66,7 +66,7 @@ class Booking extends Model
                 .'المغادرة: '.$this->check_out->format('d/m/Y')."\n"
                 ."عدد الليالي: {$this->nights}\n"
                 ."الضيوف: {$this->adults} بالغ".($this->children ? " و{$this->children} طفل" : '')."\n"
-                .'الإجمالي: '.number_format($this->total)." {$this->currency}\n"
+                .'الإجمالي: '.\App\Support\Money::format($this->total, $this->currency)."\n"
                 ."الاسم: {$this->guest_name}\n"
                 ."الجوال: {$this->guest_phone}";
         }
@@ -78,7 +78,7 @@ class Booking extends Model
             .'Check-out: '.$this->check_out->format('d M Y')."\n"
             ."Nights: {$this->nights}\n"
             ."Guests: {$this->adults} adults".($this->children ? " + {$this->children} children" : '')."\n"
-            .'Total: '.number_format($this->total)." {$this->currency}\n"
+            .'Total: '.\App\Support\Money::format($this->total, $this->currency)."\n"
             ."Name: {$this->guest_name}\n"
             ."Phone: {$this->guest_phone}";
     }

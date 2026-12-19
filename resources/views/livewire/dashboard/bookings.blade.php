@@ -41,7 +41,7 @@
                                 {{ $booking->check_in->format('d M') }} → {{ $booking->check_out->format('d M') }}
                                 <div style="font-size:0.72rem;color:#8d867a">{{ $booking->nights }} {{ __('ui.booking.nights') }} · {{ $booking->adults + $booking->children }} {{ __('ui.booking.guests') }}</div>
                             </td>
-                            <td style="white-space:nowrap">{{ number_format($booking->total) }} <span style="font-size:0.72rem;color:#8d867a">{{ __('ui.common.sar') }}</span></td>
+                            <td style="white-space:nowrap">{{ money($booking->total) }}</td>
                             <td><span class="status status-{{ $booking->status }}">{{ $booking->statusLabel() }}</span></td>
                             <td>
                                 <div style="display:flex;gap:0.3rem;justify-content:flex-end;flex-wrap:wrap">

@@ -37,7 +37,7 @@ class HotelProfile extends Component
             'description_ar', 'description_en', 'city_ar', 'city_en', 'address_ar',
             'address_en', 'distance_ar', 'distance_en', 'stars', 'whatsapp', 'phone',
             'email', 'map_lat', 'map_lng', 'check_in_time', 'check_out_time',
-            'policies_ar', 'policies_en',
+            'policies_ar', 'policies_en', 'currency',
         ]);
 
         $this->amenities = $hotel->amenities ?? [];
@@ -66,6 +66,7 @@ class HotelProfile extends Component
             'form.email' => ['nullable', 'email', 'max:120'],
             'form.map_lat' => ['nullable', 'numeric', 'between:-90,90'],
             'form.map_lng' => ['nullable', 'numeric', 'between:-180,180'],
+            'form.currency' => ['required', 'string', 'in:EGP,SAR,AED,USD,EUR'],
             'form.check_in_time' => ['required', 'string', 'max:5'],
             'form.check_out_time' => ['required', 'string', 'max:5'],
             'form.policies_ar' => ['nullable', 'string', 'max:3000'],

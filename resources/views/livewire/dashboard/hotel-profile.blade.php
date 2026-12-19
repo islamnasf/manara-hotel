@@ -105,6 +105,15 @@
                                 <input class="dash-input" type="text" wire:model="form.distance_en" dir="ltr">
                             </div>
                         </div>
+                        <div>
+                            <label class="dash-label">{{ __('dashboard.currency') }}</label>
+                            <select class="dash-select" wire:model="form.currency">
+                                @foreach (['EGP' => 'جنيه مصري (ج.م)', 'SAR' => 'ريال سعودي (ر.س)', 'AED' => 'درهم إماراتي (د.إ)', 'USD' => 'دولار ($)', 'EUR' => 'يورو (€)'] as $code => $label)
+                                    <option value="{{ $code }}">{{ $label }}</option>
+                                @endforeach
+                            </select>
+                            <p class="dash-help">{{ __('dashboard.currency_hint') }}</p>
+                        </div>
                         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem">
                             <div>
                                 <label class="dash-label">{{ __('dashboard.checkin') }}</label>

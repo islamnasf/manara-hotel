@@ -52,6 +52,11 @@ class Hotel extends Model
         return static::current();
     }
 
+    public function currencySymbol(): string
+    {
+        return \App\Support\Money::symbol($this->currency ?? 'EGP');
+    }
+
     public function url(): string
     {
         return route('hotel.home', $this);

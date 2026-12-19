@@ -74,7 +74,7 @@ class BookingService
                 'check_out' => $checkOut->toDateString(),
                 'nights' => $nights,
                 'total' => round($quote['total'], 2),
-                'currency' => $locked->currency ?? 'SAR',
+                'currency' => $locked->hotel?->currency ?? 'EGP',
                 'status' => 'pending',
                 'notes' => $data['notes'] ?? null,
                 'locale' => $data['locale'] ?? app()->getLocale(),

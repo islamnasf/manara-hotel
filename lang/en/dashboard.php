@@ -133,4 +133,6 @@ return [
     'company_hotels' => 'Hotels in the group',
     'open_hotel' => 'Open this hotel in the dashboard',
     'beds' => 'Beds',
+    'currency' => 'Currency',
+    'currency_hint' => 'The currency shown for every price on the site.',
 ];

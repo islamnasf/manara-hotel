@@ -22,7 +22,7 @@
                     <span><x-icon name="clock" />{{ $hotel->t('distance') }}</span>
                 @endif
                 @if ($priceFrom)
-                    <span><x-icon name="star" />{{ __('ui.hero.from') }} {{ number_format(min($priceFrom)) }} {{ __('ui.common.sar') }} {{ __('ui.hero.per_night') }}</span>
+                    <span><x-icon name="star" />{{ __('ui.hero.from') }} {{ money(min($priceFrom)) }} {{ __('ui.hero.per_night') }}</span>
                 @endif
             </div>
 
@@ -140,7 +140,7 @@
                             <div class="foot">
                                 <div class="price">
                                     <small>{{ __('ui.rooms.from') }}</small>
-                                    <strong>{{ number_format($priceFrom[$room->id] ?? $room->base_price) }}<em>{{ __('ui.common.sar') }} / {{ __('ui.hero.per_night') }}</em></strong>
+                                    <strong>{{ number_format($priceFrom[$room->id] ?? $room->base_price) }}<em>{{ cur() }} / {{ __('ui.hero.per_night') }}</em></strong>
                                 </div>
                                 <a href="{{ route('hotel.room', ['hotel' => $hotel, 'room' => $room, 'check_in' => $checkIn->toDateString(), 'check_out' => $checkOut->toDateString()]) }}" class="btn btn-outline" style="padding:0.7rem 1.2rem;font-size:0.86rem">
                                     {{ __('ui.rooms.details') }}

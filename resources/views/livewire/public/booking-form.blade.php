@@ -36,12 +36,12 @@
         <div class="quote-box">
             @if ($quote)
                 <div class="quote-row">
-                    <span>{{ number_format($quote['average']) }} {{ __('ui.common.sar') }} × {{ $quote['count'] }} {{ __('ui.booking.nights') }}</span>
-                    <span>{{ number_format($quote['total']) }} {{ __('ui.common.sar') }}</span>
+                    <span>{{ money($quote['average']) }} × {{ $quote['count'] }} {{ __('ui.booking.nights') }}</span>
+                    <span>{{ money($quote['total']) }}</span>
                 </div>
                 <div class="quote-row total">
                     <span>{{ __('ui.booking.total') }}</span>
-                    <strong>{{ number_format($quote['total']) }} {{ __('ui.common.sar') }}</strong>
+                    <strong>{{ money($quote['total']) }}</strong>
                 </div>
                 @if (! $available)
                     <div style="margin-top:0.6rem"><span class="pill pill-bad">{{ __('ui.booking.sold_out') }}</span></div>

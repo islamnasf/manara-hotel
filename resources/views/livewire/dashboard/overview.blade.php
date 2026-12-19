@@ -34,7 +34,7 @@
         <div class="stat">
             <small>{{ __('dashboard.month_revenue') }}</small>
             <strong>{{ number_format($monthRevenue) }}</strong>
-            <span>{{ __('ui.common.sar') }}</span>
+            <span>{{ cur() }}</span>
         </div>
     </div>
 

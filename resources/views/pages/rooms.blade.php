@@ -78,8 +78,8 @@
 
                         <div class="foot">
                             <div class="price-total">
-                                <strong>{{ number_format($row['quote']['total']) }} {{ __('ui.common.sar') }}</strong>
-                                <small>{{ __('ui.booking.total') }} · {{ $row['quote']['count'] }} {{ __('ui.booking.nights') }} · {{ number_format($row['quote']['average']) }} {{ __('ui.common.sar') }} {{ __('ui.booking.per_night') }}</small>
+                                <strong>{{ money($row['quote']['total']) }}</strong>
+                                <small>{{ __('ui.booking.total') }} · {{ $row['quote']['count'] }} {{ __('ui.booking.nights') }} · {{ money($row['quote']['average']) }} {{ __('ui.booking.per_night') }}</small>
                             </div>
                             @if ($row['available'])
                                 <a href="{{ route('hotel.room', ['hotel' => $hotel, 'room' => $room, 'check_in' => $checkIn->toDateString(), 'check_out' => $checkOut->toDateString(), 'adults' => $adults, 'children' => $children]) }}" class="btn btn-gold">

@@ -86,7 +86,7 @@
                             <td>{{ $period->label() ?: '—' }}</td>
                             <td dir="ltr">{{ $period->starts_on->format('d M Y') }}</td>
                             <td dir="ltr">{{ $period->ends_on->format('d M Y') }}</td>
-                            <td>{{ number_format($period->price) }} {{ __('ui.common.sar') }}</td>
+                            <td>{{ money($period->price) }}</td>
                             <td>{{ $period->min_nights }}</td>
                             <td>{{ $period->priority }}</td>
                             <td>

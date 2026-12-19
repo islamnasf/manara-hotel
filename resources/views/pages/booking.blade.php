@@ -50,7 +50,7 @@
                     </tr>
                     <tr>
                         <td>{{ __('ui.booking.total') }}</td>
-                        <td><strong style="font-size:1.1rem">{{ number_format($booking->total) }} {{ __('ui.common.sar') }}</strong></td>
+                        <td><strong style="font-size:1.1rem">{{ money($booking->total) }}</strong></td>
                     </tr>
                 </table>
 

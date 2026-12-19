@@ -65,6 +65,7 @@ class HotelDemoSeeder extends Seeder
             'policies_en' => "Check-in from 3:00 pm, check-out by 12:00 noon.\nFree cancellation up to 48 hours before arrival.\nPay on arrival by cash or card.",
             'hero_image' => 'demo/lobby-wide.webp',
             'is_demo' => true,
+            'currency' => 'EGP',
         ]);
 
         $madinah = Hotel::query()->updateOrCreate(['slug' => 'al-manara-madinah'], [
@@ -97,22 +98,23 @@ class HotelDemoSeeder extends Seeder
             'policies_en' => "Check-in from 2:00 pm, check-out by 12:00 noon.\nFree cancellation up to 72 hours before arrival.",
             'hero_image' => 'demo/prayer.webp',
             'is_demo' => true,
+            'currency' => 'EGP',
         ]);
 
         $this->rooms($makkah, [
-            ['غرفة بسرير واحد', 'Single Room', 1, 1, 0, 6, 520, 'demo/room-twin.webp', 'غرفة هادئة بسرير واحد ومكتب صغير، مناسبة للمسافر الفرد.', 'A quiet single room with a desk, made for one guest.'],
-            ['غرفة ديلوكس مزدوجة', 'Deluxe Double Room', 1, 2, 1, 14, 780, 'demo/room-deluxe.webp', 'غرفة بسرير كينج وتشطيبات خشبية دافئة، مناسبة للزوجين.', 'A king bed with warm wood finishes, made for a couple.'],
-            ['غرفة سوبيريور بإطلالة', 'Superior Room with a View', 1, 2, 1, 8, 950, 'demo/room-superior.webp', 'غرفة أوسع بنافذة كبيرة تطل على أضواء المدينة.', 'A wider room with a large window over the city lights.'],
-            ['جناح تنفيذي', 'Executive Suite', 1, 3, 2, 4, 1450, 'demo/room-suite.webp', 'جناح من غرفتين: غرفة نوم وصالة جلوس منفصلة.', 'A two-room suite with a separate living room.'],
-            ['غرفة توأم بسريرين', 'Twin Room', 2, 2, 1, 10, 820, 'demo/room-twin.webp', 'سريران منفصلان، خيار عملي للأصدقاء أو الزملاء.', 'Two separate beds for friends or colleagues.'],
-            ['غرفة عائلية بثلاثة أسرّة', 'Family Room · 3 Beds', 3, 4, 2, 6, 1150, 'demo/room-family.webp', 'ثلاثة أسرّة، تتسع لأربعة أشخاص، مع مساحة للأطفال.', 'Three beds for four guests, with space for the children.'],
-            ['غرفة مجموعة بستة أسرّة', 'Group Room · 6 Beds', 6, 6, 2, 3, 1750, 'demo/room-family.webp', 'ستة أسرّة في غرفة واحدة واسعة، مناسبة للمجموعات والعائلات الكبيرة.', 'Six beds in one large room, made for groups and big families.'],
+            ['غرفة بسرير واحد', 'Single Room', 1, 1, 0, 6, 2600, 'demo/room-twin.webp', 'غرفة هادئة بسرير واحد ومكتب صغير، مناسبة للمسافر الفرد.', 'A quiet single room with a desk, made for one guest.'],
+            ['غرفة ديلوكس مزدوجة', 'Deluxe Double Room', 1, 2, 1, 14, 3900, 'demo/room-deluxe.webp', 'غرفة بسرير كينج وتشطيبات خشبية دافئة، مناسبة للزوجين.', 'A king bed with warm wood finishes, made for a couple.'],
+            ['غرفة سوبيريور بإطلالة', 'Superior Room with a View', 1, 2, 1, 8, 4750, 'demo/room-superior.webp', 'غرفة أوسع بنافذة كبيرة تطل على أضواء المدينة.', 'A wider room with a large window over the city lights.'],
+            ['جناح تنفيذي', 'Executive Suite', 1, 3, 2, 4, 7250, 'demo/room-suite.webp', 'جناح من غرفتين: غرفة نوم وصالة جلوس منفصلة.', 'A two-room suite with a separate living room.'],
+            ['غرفة توأم بسريرين', 'Twin Room', 2, 2, 1, 10, 4100, 'demo/room-twin.webp', 'سريران منفصلان، خيار عملي للأصدقاء أو الزملاء.', 'Two separate beds for friends or colleagues.'],
+            ['غرفة عائلية بثلاثة أسرّة', 'Family Room · 3 Beds', 3, 4, 2, 6, 5750, 'demo/room-family.webp', 'ثلاثة أسرّة، تتسع لأربعة أشخاص، مع مساحة للأطفال.', 'Three beds for four guests, with space for the children.'],
+            ['غرفة مجموعة بستة أسرّة', 'Group Room · 6 Beds', 6, 6, 2, 3, 8750, 'demo/room-family.webp', 'ستة أسرّة في غرفة واحدة واسعة، مناسبة للمجموعات والعائلات الكبيرة.', 'Six beds in one large room, made for groups and big families.'],
         ]);
 
         $this->rooms($madinah, [
-            ['غرفة مزدوجة', 'Double Room', 1, 2, 1, 12, 640, 'demo/room-deluxe.webp', 'غرفة بسرير كينج، هادئة وقريبة من المسجد النبوي.', 'A quiet king room a short walk from the Prophet\'s Mosque.'],
-            ['غرفة توأم', 'Twin Room', 2, 2, 1, 8, 690, 'demo/room-twin.webp', 'سريران منفصلان مع حمام خاص.', 'Two separate beds with a private bathroom.'],
-            ['غرفة عائلية بثلاثة أسرّة', 'Family Room · 3 Beds', 3, 4, 2, 6, 980, 'demo/room-family.webp', 'ثلاثة أسرّة وإطلالة جانبية على المدينة.', 'Three beds with a side view over the city.'],
+            ['غرفة مزدوجة', 'Double Room', 1, 2, 1, 12, 3200, 'demo/room-deluxe.webp', 'غرفة بسرير كينج، هادئة وقريبة من المسجد النبوي.', 'A quiet king room a short walk from the Prophet\'s Mosque.'],
+            ['غرفة توأم', 'Twin Room', 2, 2, 1, 8, 3450, 'demo/room-twin.webp', 'سريران منفصلان مع حمام خاص.', 'Two separate beds with a private bathroom.'],
+            ['غرفة عائلية بثلاثة أسرّة', 'Family Room · 3 Beds', 3, 4, 2, 6, 4900, 'demo/room-family.webp', 'ثلاثة أسرّة وإطلالة جانبية على المدينة.', 'Three beds with a side view over the city.'],
         ]);
 
         $this->seasons($makkah);
@@ -244,7 +246,7 @@ class HotelDemoSeeder extends Seeder
                 'check_out' => $checkOut->toDateString(),
                 'nights' => $quote['count'],
                 'total' => round($quote['total'], 2),
-                'currency' => 'SAR',
+                'currency' => 'EGP',
                 'status' => $status,
                 'locale' => $locale,
                 'source' => 'website',

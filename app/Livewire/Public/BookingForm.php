@@ -94,7 +94,7 @@ class BookingForm extends Component
             return null;
         }
 
-        return redirect()->route('booking.show', $booking->reference);
+        return redirect()->route('hotel.booking', ['hotel' => $this->room->hotel, 'reference' => $booking->reference]);
     }
 
     public function render(PricingService $pricing, AvailabilityService $availability)
@@ -110,7 +110,8 @@ class BookingForm extends Component
                 $quote = $pricing->quote($this->room, $checkIn, $checkOut);
                 $available = $availability->isAvailable($this->room, $checkIn, $checkOut);
             }
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            \Log::error('booking quote: '.$e->getMessage().' @ '.$e->getFile().':'.$e->getLine());
             $quote = null;
         }
 

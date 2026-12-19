@@ -25,7 +25,11 @@ class AppServiceProvider extends ServiceProvider
         setlocale(LC_TIME, 'ar_EG.UTF-8', 'ar');
 
         View::composer(['layouts.public', 'layouts.dashboard', 'auth.login'], function ($view) {
-            $view->with('hotel', Hotel::single());
+            $hotel = Hotel::single();
+
+            $view->with('hotel', $hotel);
+            $view->with('company', $hotel->company);
+            $view->with('companyHotelCount', $hotel->company?->hotels()->where('is_active', true)->count() ?? 0);
         });
     }
 }

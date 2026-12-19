@@ -37,13 +37,14 @@ class Rooms extends Component
             'bed_en' => '',
             'view_ar' => '',
             'view_en' => '',
+            'beds' => 1,
             'size_m2' => 32,
             'adults' => 2,
             'children' => 1,
             'total_units' => 5,
             'base_price' => 800,
             'is_active' => true,
-            'sort_order' => (int) Room::query()->max('sort_order') + 1,
+            'sort_order' => (int) Room::query()->where('hotel_id', \App\Models\Hotel::current()->id)->max('sort_order') + 1,
         ];
         $this->photo = null;
         $this->editingId = null;
@@ -62,7 +63,7 @@ class Rooms extends Component
         $this->form = $room->only([
             'name_ar', 'name_en', 'description_ar', 'description_en',
             'bed_ar', 'bed_en', 'view_ar', 'view_en', 'size_m2', 'adults',
-            'children', 'total_units', 'base_price', 'is_active', 'sort_order',
+            'children', 'total_units', 'base_price', 'is_active', 'sort_order', 'beds',
         ]);
         $this->form['is_active'] = (bool) $room->is_active;
         $this->editingId = $room->id;
@@ -94,6 +95,7 @@ class Rooms extends Component
             'form.base_price' => ['required', 'numeric', 'min:0', 'max:100000'],
             'form.is_active' => ['boolean'],
             'form.sort_order' => ['integer', 'min:0', 'max:999'],
+            'form.beds' => ['required', 'integer', 'min:1', 'max:6'],
             'photo' => ['nullable', 'image', 'max:6144'],
         ];
     }
@@ -103,6 +105,7 @@ class Rooms extends Component
         $this->validate();
 
         $room = $this->editingId ? Room::query()->findOrFail($this->editingId) : new Room;
+        $room->hotel_id = \App\Models\Hotel::current()->id;
         $room->fill($this->form);
 
         if ($this->photo) {
@@ -144,7 +147,7 @@ class Rooms extends Component
     public function render()
     {
         return view('livewire.dashboard.rooms', [
-            'rooms' => Room::query()->orderBy('sort_order')->orderBy('id')->get(),
+            'rooms' => Room::query()->where('hotel_id', \App\Models\Hotel::current()->id)->orderBy('sort_order')->orderBy('id')->get(),
         ])->title(__('dashboard.rooms'));
     }
 }

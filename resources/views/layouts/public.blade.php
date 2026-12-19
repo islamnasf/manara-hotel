@@ -34,7 +34,7 @@
 <body>
 <header class="site-header" data-header>
     <div class="wrap bar">
-        <a href="{{ route('home') }}" class="brand">
+        <a href="{{ route('hotel.home', $hotel) }}" class="brand">
             <span class="brand-mark">{{ mb_substr($hotel->t('name'), 0, 1) }}</span>
             <span class="brand-text">
                 <strong>{{ $hotel->t('name') }}</strong>
@@ -43,11 +43,14 @@
         </a>
 
         <nav class="nav">
-            <a href="{{ route('home') }}#rooms">{{ __('ui.nav.rooms') }}</a>
-            <a href="{{ route('home') }}#about">{{ __('ui.nav.about') }}</a>
-            <a href="{{ route('home') }}#gallery">{{ __('ui.nav.gallery') }}</a>
-            <a href="{{ route('home') }}#amenities">{{ __('ui.nav.amenities') }}</a>
-            <a href="{{ route('home') }}#location">{{ __('ui.nav.location') }}</a>
+            <a href="{{ route('hotel.home', $hotel) }}#rooms">{{ __('ui.nav.rooms') }}</a>
+            <a href="{{ route('hotel.home', $hotel) }}#about">{{ __('ui.nav.about') }}</a>
+            <a href="{{ route('hotel.home', $hotel) }}#gallery">{{ __('ui.nav.gallery') }}</a>
+            <a href="{{ route('hotel.home', $hotel) }}#amenities">{{ __('ui.nav.amenities') }}</a>
+            <a href="{{ route('hotel.home', $hotel) }}#location">{{ __('ui.nav.location') }}</a>
+            @if (($companyHotelCount ?? 0) > 1)
+                <a href="{{ route('home') }}">{{ __('ui.nav.group') }}</a>
+            @endif
         </nav>
 
         <div class="header-actions">
@@ -63,7 +66,7 @@
                 <svg data-theme-icon="light" style="display:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10.5Z"/></svg>
             </button>
 
-            <a href="{{ route('rooms.index') }}" class="btn btn-gold">{{ __('ui.nav.book') }}</a>
+            <a href="{{ route('hotel.rooms', $hotel) }}" class="btn btn-gold">{{ __('ui.nav.book') }}</a>
 
             <button type="button" class="icon-btn menu-toggle" data-menu-open aria-label="{{ __('ui.nav.menu') }}">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -81,12 +84,15 @@
     </div>
     <div class="wrap">
         <nav>
-            <a href="{{ route('home') }}#rooms">{{ __('ui.nav.rooms') }}</a>
-            <a href="{{ route('home') }}#about">{{ __('ui.nav.about') }}</a>
-            <a href="{{ route('home') }}#gallery">{{ __('ui.nav.gallery') }}</a>
-            <a href="{{ route('home') }}#amenities">{{ __('ui.nav.amenities') }}</a>
-            <a href="{{ route('home') }}#location">{{ __('ui.nav.location') }}</a>
-            <a href="{{ route('rooms.index') }}">{{ __('ui.nav.book') }}</a>
+            <a href="{{ route('hotel.home', $hotel) }}#rooms">{{ __('ui.nav.rooms') }}</a>
+            <a href="{{ route('hotel.home', $hotel) }}#about">{{ __('ui.nav.about') }}</a>
+            <a href="{{ route('hotel.home', $hotel) }}#gallery">{{ __('ui.nav.gallery') }}</a>
+            <a href="{{ route('hotel.home', $hotel) }}#amenities">{{ __('ui.nav.amenities') }}</a>
+            <a href="{{ route('hotel.home', $hotel) }}#location">{{ __('ui.nav.location') }}</a>
+            <a href="{{ route('hotel.rooms', $hotel) }}">{{ __('ui.nav.book') }}</a>
+            @if (($companyHotelCount ?? 0) > 1)
+                <a href="{{ route('home') }}">{{ __('ui.nav.group') }}</a>
+            @endif
         </nav>
     </div>
 </div>
@@ -99,7 +105,7 @@
     <div class="wrap">
         <div class="footer-grid">
             <div>
-                <a href="{{ route('home') }}" class="brand" style="margin-bottom:1rem">
+                <a href="{{ route('hotel.home', $hotel) }}" class="brand" style="margin-bottom:1rem">
                     <span class="brand-mark">{{ mb_substr($hotel->t('name'), 0, 1) }}</span>
                     <span class="brand-text">
                         <strong>{{ $hotel->t('name') }}</strong>
@@ -115,10 +121,10 @@
             <div>
                 <h4>{{ __('ui.footer.quick') }}</h4>
                 <ul>
-                    <li><a href="{{ route('home') }}#rooms">{{ __('ui.nav.rooms') }}</a></li>
-                    <li><a href="{{ route('home') }}#gallery">{{ __('ui.nav.gallery') }}</a></li>
-                    <li><a href="{{ route('home') }}#location">{{ __('ui.nav.location') }}</a></li>
-                    <li><a href="{{ route('rooms.index') }}">{{ __('ui.nav.book') }}</a></li>
+                    <li><a href="{{ route('hotel.home', $hotel) }}#rooms">{{ __('ui.nav.rooms') }}</a></li>
+                    <li><a href="{{ route('hotel.home', $hotel) }}#gallery">{{ __('ui.nav.gallery') }}</a></li>
+                    <li><a href="{{ route('hotel.home', $hotel) }}#location">{{ __('ui.nav.location') }}</a></li>
+                    <li><a href="{{ route('hotel.rooms', $hotel) }}">{{ __('ui.nav.book') }}</a></li>
                 </ul>
             </div>
 
@@ -140,7 +146,7 @@
         </div>
 
         <div class="footer-bottom">
-            <span>© {{ date('Y') }} {{ $hotel->t('name') }} — {{ __('ui.footer.rights') }}</span>
+            <span>© {{ date('Y') }} {{ $hotel->t('name') }} · {{ __('ui.footer.rights') }}</span>
             <span>{{ $hotel->t('address') }}</span>
         </div>
     </div>

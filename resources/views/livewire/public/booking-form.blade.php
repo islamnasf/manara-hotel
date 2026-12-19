@@ -74,7 +74,7 @@
             </div>
         </div>
 
-        <button type="submit" class="btn btn-gold btn-block" style="margin-top:1rem" wire:loading.attr="disabled">
+        <button type="submit" class="btn btn-gold btn-block" style="margin-top:1rem" wire:click="submit" wire:loading.attr="disabled">
             <span wire:loading.remove wire:target="submit">{{ __('ui.booking.confirm') }}</span>
             <span wire:loading wire:target="submit">{{ '…' }}</span>
         </button>

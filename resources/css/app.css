@@ -962,3 +962,34 @@ html[dir='ltr'] .rtl-flip { transform: none; }
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.01em;
 }
+
+/* Room detail: keep the grid from being widened by image intrinsic sizes */
+.room-detail > * { min-width: 0; }
+.room-gallery, .room-gallery img { min-width: 0; }
+
+@media (max-width: 720px) {
+    .room-gallery { grid-template-columns: 1fr; }
+    .room-gallery .main { grid-column: span 1; }
+    .spec-list { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Mobile refinements
+   ========================================================================== */
+@media (max-width: 720px) {
+    .section { padding: clamp(48px, 11vw, 76px) 0; }
+    .site-footer { padding: 2.6rem 0 1.6rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 1.8rem 1.4rem; }
+    .footer-grid > div:first-child { grid-column: 1 / -1; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 0.4rem; margin-top: 2rem; }
+    .section-head { margin-bottom: 1.8rem; }
+    .hero { min-height: 88svh; }
+    .hero-tagline { font-size: 1rem; }
+}
+
+@media (max-width: 470px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+    .about-stats div strong { font-size: 1.45rem; }
+    .about-stats div span { font-size: 0.72rem; line-height: 1.35; }
+}

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Booking;
+use App\Models\Hotel;
 use App\Models\Room;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
@@ -65,9 +66,10 @@ class AvailabilityService
     /**
      * @return Collection<int, array{room: Room, available: bool, units_left: int}>
      */
-    public function roomsWithAvailability(CarbonInterface $checkIn, CarbonInterface $checkOut): Collection
+    public function roomsWithAvailability(Hotel $hotel, CarbonInterface $checkIn, CarbonInterface $checkOut): Collection
     {
         return Room::query()
+            ->where('hotel_id', $hotel->id)
             ->active()
             ->orderBy('sort_order')
             ->orderBy('id')

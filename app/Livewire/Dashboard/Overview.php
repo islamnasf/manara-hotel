@@ -16,33 +16,38 @@ class Overview extends Component
         $hotel = Hotel::single();
         $today = today();
 
-        $activeBookings = Booking::query()->active();
+        $hotelId = $hotel->id;
+        $roomIds = Room::query()->where('hotel_id', $hotelId)->pluck('id');
+        $activeBookings = Booking::query()->active()->whereIn('room_id', $roomIds);
 
         $arrivals = (clone $activeBookings)->whereDate('check_in', $today)->count();
         $departures = (clone $activeBookings)->whereDate('check_out', $today)->count();
         $inHouse = (clone $activeBookings)->where('check_in', '<=', $today)->where('check_out', '>', $today)->count();
-        $pending = Booking::query()->where('status', 'pending')->count();
+        $pending = Booking::query()->whereIn('room_id', $roomIds)->where('status', 'pending')->count();
 
         $monthRevenue = Booking::query()
             ->active()
+            ->whereIn('room_id', $roomIds)
             ->whereBetween('check_in', [$today->copy()->startOfMonth()->toDateString(), $today->copy()->endOfMonth()->toDateString()])
             ->sum('total');
 
         $nextArrivals = Booking::query()
             ->with('room')
             ->active()
+            ->whereIn('room_id', $roomIds)
             ->where('check_in', '>=', $today)
             ->orderBy('check_in')
             ->limit(6)
             ->get();
 
-        $totalUnits = max(1, (int) Room::query()->active()->sum('total_units'));
+        $totalUnits = max(1, (int) Room::query()->where('hotel_id', $hotelId)->active()->sum('total_units'));
         $occupancy = [];
 
         for ($i = 0; $i < 7; $i++) {
             $day = $today->copy()->addDays($i);
             $booked = Booking::query()
                 ->active()
+                ->whereIn('room_id', $roomIds)
                 ->where('check_in', '<=', $day->toDateString())
                 ->where('check_out', '>', $day->toDateString())
                 ->count();

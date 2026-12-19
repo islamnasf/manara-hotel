@@ -9,6 +9,11 @@ class HotelImage extends Model
 {
     protected $guarded = [];
 
+    public function hotel()
+    {
+        return $this->belongsTo(Hotel::class);
+    }
+
     public function url(): ?string
     {
         return Media::url($this->path);

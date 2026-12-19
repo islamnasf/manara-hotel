@@ -27,7 +27,7 @@
             </div>
 
             <div class="hero-actions reveal" data-delay="3">
-                <a href="{{ route('rooms.index', ['check_in' => $checkIn->toDateString(), 'check_out' => $checkOut->toDateString()]) }}" class="btn btn-gold">
+                <a href="{{ route('hotel.rooms', ['hotel' => $hotel, 'check_in' => $checkIn->toDateString(), 'check_out' => $checkOut->toDateString()]) }}" class="btn btn-gold">
                     {{ __('ui.hero.cta') }}
                     <x-icon name="arrow-left" class="rtl-flip" />
                 </a>
@@ -40,7 +40,7 @@
 
     {{-- Booking bar --}}
     <div class="wrap booking-bar-wrap">
-        <form class="booking-bar" method="GET" action="{{ route('rooms.index') }}">
+        <form class="booking-bar" method="GET" action="{{ route('hotel.rooms', $hotel) }}">
             <div class="booking-field">
                 <label for="bar-checkin">{{ __('ui.booking.check_in') }}</label>
                 <input id="bar-checkin" type="date" name="check_in" value="{{ $checkIn->toDateString() }}" min="{{ today()->toDateString() }}">
@@ -130,6 +130,7 @@
                             <h3>{{ $room->t('name') }}</h3>
                             <div class="meta">
                                 <span><x-icon name="users" />{{ $room->adults }} {{ $room->adults == 1 ? __('ui.booking.adult') : __('ui.rooms.adults') }}</span>
+                                <span><x-icon name="bed" />{{ $room->beds }} {{ __('ui.rooms.beds') }}</span>
                                 @if ($room->size_m2)
                                     <span><x-icon name="ruler" />{{ $room->size_m2 }} {{ __('ui.rooms.unit_m2') }}</span>
                                 @endif
@@ -141,7 +142,7 @@
                                     <small>{{ __('ui.rooms.from') }}</small>
                                     <strong>{{ number_format($priceFrom[$room->id] ?? $room->base_price) }}<em>{{ __('ui.common.sar') }} / {{ __('ui.hero.per_night') }}</em></strong>
                                 </div>
-                                <a href="{{ route('rooms.show', ['room' => $room, 'check_in' => $checkIn->toDateString(), 'check_out' => $checkOut->toDateString()]) }}" class="btn btn-outline" style="padding:0.7rem 1.2rem;font-size:0.86rem">
+                                <a href="{{ route('hotel.room', ['hotel' => $hotel, 'room' => $room, 'check_in' => $checkIn->toDateString(), 'check_out' => $checkOut->toDateString()]) }}" class="btn btn-outline" style="padding:0.7rem 1.2rem;font-size:0.86rem">
                                     {{ __('ui.rooms.details') }}
                                 </a>
                             </div>
@@ -256,7 +257,7 @@
                             <x-icon name="clock" class="ico" />
                             <div>
                                 <small>{{ __('ui.location.checkin') }} / {{ __('ui.location.checkout') }}</small>
-                                <p>{{ $hotel->check_in_time }} — {{ $hotel->check_out_time }}</p>
+                                <p>{{ $hotel->check_in_time }} · {{ $hotel->check_out_time }}</p>
                             </div>
                         </div>
                         <div class="row">
@@ -281,7 +282,7 @@
                     <p>{{ __('ui.cta.body') }}</p>
                 </div>
                 <div class="actions">
-                    <a href="{{ route('rooms.index') }}" class="btn btn-gold">{{ __('ui.cta.button') }}</a>
+                    <a href="{{ route('hotel.rooms', $hotel) }}" class="btn btn-gold">{{ __('ui.cta.button') }}</a>
                     @if ($hotel->whatsappUrl())
                         <a href="{{ $hotel->whatsappUrl() }}" target="_blank" rel="noopener" class="btn btn-outline">{{ __('ui.cta.whatsapp') }}</a>
                     @endif

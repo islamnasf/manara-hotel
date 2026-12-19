@@ -11,27 +11,25 @@ class PublicController extends Controller
 {
     public function __construct(private PricingService $pricing) {}
 
-    public function home()
+    public function home(Hotel $hotel)
     {
-        $hotel = Hotel::single();
-        $rooms = Room::query()->active()->orderBy('sort_order')->orderBy('id')->get();
+        abort_unless($hotel->is_active, 404);
 
+        $rooms = $hotel->rooms()->where('is_active', true)->get();
         $priceFrom = [];
 
         foreach ($rooms as $room) {
             $priceFrom[$room->id] = $this->cheapestNight($room);
         }
 
-        $checkIn = today()->addDay();
-        $checkOut = today()->addDays(3);
-
         return view('pages.home', [
             'hotel' => $hotel,
+            'company' => $hotel->company,
             'rooms' => $rooms,
             'priceFrom' => $priceFrom,
             'gallery' => $hotel->gallery(),
-            'checkIn' => $checkIn,
-            'checkOut' => $checkOut,
+            'checkIn' => today()->addDay(),
+            'checkOut' => today()->addDays(3),
         ]);
     }
 

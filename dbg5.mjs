@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage();
+p.on('console', m => { if (m.type()==='error') console.log('ERR', m.text().slice(0,200)); });
+const posts = [];
+p.on('request', r => { if (r.method() === 'POST') posts.push(r.url().slice(-12)); });
+await p.goto('http://127.0.0.1:8000/rooms/1?check_in=2026-12-24&check_out=2026-12-26', { waitUntil: 'load' });
+await p.waitForTimeout(2000);
+await p.fill('#bf-name', 'أحمد عبد الرحمن');
+await p.fill('#bf-phone', '+966 55 123 4567');
+await p.waitForTimeout(800);
+console.log('btn', await p.evaluate(() => { const b=document.querySelector('button[type=submit]'); return b ? {disabled:b.disabled, html:b.outerHTML.slice(0,220)} : 'none'; }));
+await p.evaluate(() => document.querySelector('button[type=submit]').click());
+await p.waitForTimeout(4000);
+console.log('after js click url', p.url(), 'posts', posts.length);
+await b.close();

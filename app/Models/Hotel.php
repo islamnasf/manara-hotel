@@ -17,7 +17,47 @@ class Hotel extends Model
         'stars' => 'integer',
     ];
 
+    public function rooms()
+    {
+        return $this->hasMany(Room::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
+
+    /**
+     * The hotel the dashboard is currently working on (chosen with the hotel switcher).
+     */
+    public static function current(): self
+    {
+        $id = session('dashboard_hotel_id');
+        $hotel = $id ? static::query()->find($id) : null;
+
+        return $hotel
+            ?? static::query()->orderBy('sort_order')->orderBy('id')->first()
+            ?? static::create([
+                'name_ar' => 'فندق المنارة الذهبية',
+                'name_en' => 'Al Manara Golden Hotel',
+                'city_ar' => 'مكة المكرمة',
+                'city_en' => 'Makkah',
+                'slug' => 'al-manara-makkah',
+                'is_demo' => true,
+            ]);
+    }
+
     public static function single(): self
+    {
+        return static::current();
+    }
+
+    public function url(): string
+    {
+        return route('hotel.home', $this);
+    }
+
+    public function _unusedSingle(): self
     {
         $hotel = static::query()->orderBy('id')->first();
 
@@ -55,12 +95,16 @@ class Hotel extends Model
 
     public function gallery()
     {
-        return HotelImage::query()->orderBy('sort_order')->orderBy('id')->get();
+        return HotelImage::query()
+            ->where('hotel_id', $this->id)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
     }
 
     public function priceFrom(): ?float
     {
-        $min = Room::query()->where('is_active', true)->min('base_price');
+        $min = Room::query()->where('hotel_id', $this->id)->where('is_active', true)->min('base_price');
 
         return $min === null ? null : (float) $min;
     }

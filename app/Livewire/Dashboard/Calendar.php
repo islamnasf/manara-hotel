@@ -40,11 +40,12 @@ class Calendar extends Component
         $start = Carbon::createFromFormat('Y-m-d', $this->month.'-01')->startOfMonth();
         $end = $start->copy()->endOfMonth();
 
-        $rooms = Room::query()->orderBy('sort_order')->orderBy('id')->get();
+        $rooms = Room::query()->where('hotel_id', \App\Models\Hotel::current()->id)->orderBy('sort_order')->orderBy('id')->get();
 
         $bookings = Booking::query()
             ->with('room')
             ->active()
+            ->whereIn('room_id', $rooms->pluck('id'))
             ->where('check_in', '<', $end->copy()->addDay()->toDateString())
             ->where('check_out', '>', $start->toDateString())
             ->get();

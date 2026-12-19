@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Support\Media;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Room extends Model
@@ -21,7 +22,18 @@ class Room extends Model
         'children' => 'integer',
         'total_units' => 'integer',
         'sort_order' => 'integer',
+        'beds' => 'integer',
     ];
+
+    public function hotel(): BelongsTo
+    {
+        return $this->belongsTo(Hotel::class);
+    }
+
+    public function scopeForHotel(Builder $query, int $hotelId): Builder
+    {
+        return $query->where('hotel_id', $hotelId);
+    }
 
     public function ratePeriods(): HasMany
     {
@@ -50,6 +62,23 @@ class Room extends Model
         $fallback = $locale === 'ar' ? 'en' : 'ar';
 
         return $this->getAttribute($field.'_'.$fallback);
+    }
+
+    public function bedsLabel(?string $locale = null): string
+    {
+        $locale ??= app()->getLocale();
+        $n = max(1, (int) $this->beds);
+
+        if ($locale === 'ar') {
+            return match (true) {
+                $n === 1 => 'سرير واحد',
+                $n === 2 => 'سريران',
+                $n <= 10 => $n.' أسرّة',
+                default => $n.' سرير',
+            };
+        }
+
+        return $n === 1 ? '1 bed' : $n.' beds';
     }
 
     public function imageUrl(): ?string

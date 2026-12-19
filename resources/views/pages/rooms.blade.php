@@ -13,7 +13,7 @@
 
     <section class="section" style="padding-top:clamp(28px,4vw,48px)">
         <div class="wrap">
-            <form class="search-bar" method="GET" action="{{ route('rooms.index') }}">
+            <form class="search-bar" method="GET" action="{{ route('hotel.rooms', $hotel) }}">
                 <div class="booking-field">
                     <label for="s-in">{{ __('ui.booking.check_in') }}</label>
                     <input id="s-in" type="date" name="check_in" value="{{ $checkIn->toDateString() }}" min="{{ today()->toDateString() }}">
@@ -42,7 +42,7 @@
             </form>
 
             <p style="font-size:0.86rem;color:var(--ink-mute);margin-bottom:1.4rem">
-                {{ $checkIn->translatedFormat('d M Y') }} — {{ $checkOut->translatedFormat('d M Y') }}
+                {{ $checkIn->translatedFormat('d M Y') }} · {{ $checkOut->translatedFormat('d M Y') }}
                 · {{ trans_choice('ui.booking.nights', $checkIn->diffInDays($checkOut), ['count' => $checkIn->diffInDays($checkOut)]) }}
             </p>
 
@@ -60,6 +60,7 @@
                                 <h3>{{ $room->t('name') }}</h3>
                                 <div class="meta" style="display:flex;gap:1rem;font-size:0.84rem;color:var(--ink-mute);margin-top:0.4rem;flex-wrap:wrap">
                                     <span><x-icon name="users" size="14" /> {{ $room->adults }} {{ $room->adults == 1 ? __('ui.booking.adult') : __('ui.rooms.adults') }} · {{ $room->children }} {{ $room->children == 1 ? __('ui.booking.child') : __('ui.rooms.children') }}</span>
+                                    <span><x-icon name="bed" size="14" /> {{ $room->beds }} {{ __('ui.rooms.beds') }}</span>
                                     @if ($room->size_m2)
                                         <span><x-icon name="ruler" size="14" /> {{ $room->size_m2 }} {{ __('ui.rooms.unit_m2') }}</span>
                                     @endif
@@ -81,7 +82,7 @@
                                 <small>{{ __('ui.booking.total') }} · {{ $row['quote']['count'] }} {{ __('ui.booking.nights') }} · {{ number_format($row['quote']['average']) }} {{ __('ui.common.sar') }} {{ __('ui.booking.per_night') }}</small>
                             </div>
                             @if ($row['available'])
-                                <a href="{{ route('rooms.show', ['room' => $room, 'check_in' => $checkIn->toDateString(), 'check_out' => $checkOut->toDateString(), 'adults' => $adults, 'children' => $children]) }}" class="btn btn-gold">
+                                <a href="{{ route('hotel.room', ['hotel' => $hotel, 'room' => $room, 'check_in' => $checkIn->toDateString(), 'check_out' => $checkOut->toDateString(), 'adults' => $adults, 'children' => $children]) }}" class="btn btn-gold">
                                     {{ __('ui.booking.select') }}
                                 </a>
                             @else

@@ -50,6 +50,11 @@
                     <input class="dash-input" type="number" wire:model="form.children" min="0" max="8">
                 </div>
                 <div>
+                    <label class="dash-label">{{ __('dashboard.beds') }}</label>
+                    <input class="dash-input" type="number" wire:model="form.beds" min="1" max="6">
+                    @error('form.beds') <div class="dash-error">{{ $message }}</div> @enderror
+                </div>
+                <div>
                     <label class="dash-label">{{ __('dashboard.units') }}</label>
                     <input class="dash-input" type="number" wire:model="form.total_units" min="1" max="500">
                 </div>

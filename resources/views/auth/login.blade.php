@@ -49,7 +49,7 @@
             <div dir="ltr" style="margin-top:0.3rem;font-family:monospace">admin@manara.test · manara2026</div>
         </div>
 
-        <a href="{{ route('home') }}" style="display:inline-block;margin-top:1.2rem;font-size:0.82rem;color:#8d867a">← {{ __('ui.booking.back_home') }}</a>
+        <a href="{{ route('hotel.home', \App\Models\Hotel::current()) }}" style="display:inline-block;margin-top:1.2rem;font-size:0.82rem;color:#8d867a">← {{ __('ui.booking.back_home') }}</a>
     </div>
 </div>
 </body>

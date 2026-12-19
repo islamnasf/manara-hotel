@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage();
+const logs = [];
+p.on('console', m => logs.push(m.type()+': '+m.text().slice(0,300)));
+p.on('pageerror', e => logs.push('pageerror: '+e.message.slice(0,300)));
+p.on('requestfailed', r => logs.push('failed: '+r.url().slice(0,120)));
+p.on('response', r => { if (r.url().includes('livewire')) logs.push('resp '+r.status()+' '+r.url().slice(0,100)); });
+await p.goto('http://127.0.0.1:8000/rooms/1', { waitUntil: 'load' });
+await p.waitForTimeout(3000);
+console.log('Livewire?', await p.evaluate(() => typeof window.Livewire));
+console.log('logs', logs.slice(0, 15));
+await b.close();

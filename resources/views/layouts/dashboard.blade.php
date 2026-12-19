@@ -21,6 +21,18 @@
             </span>
         </a>
 
+        @if (($companyHotelCount ?? 0) > 1)
+        <form method="POST" action="{{ route('dashboard.switch-hotel') }}" style="margin-bottom:0.4rem">
+            @csrf
+            <label class="dash-label">{{ __('dashboard.switch_hotel') }}</label>
+            <select name="hotel_id" class="dash-select" onchange="this.form.submit()">
+                @foreach (\App\Models\Hotel::current()->company?->hotels ?? collect() as $h)
+                    <option value="{{ $h->id }}" @selected($h->id === $hotel->id)>{{ $h->t('name') }}</option>
+                @endforeach
+            </select>
+        </form>
+        @endif
+
         <nav class="dash-nav">
             <a href="{{ route('dashboard.overview') }}" class="{{ request()->routeIs('dashboard.overview') ? 'is-active' : '' }}" wire:navigate>
                 <x-icon name="grid" /> <span>{{ __('dashboard.overview') }}</span>
@@ -40,10 +52,13 @@
             <a href="{{ route('dashboard.hotel') }}" class="{{ request()->routeIs('dashboard.hotel') ? 'is-active' : '' }}" wire:navigate>
                 <x-icon name="settings" /> <span>{{ __('dashboard.hotel') }}</span>
             </a>
+            <a href="{{ route('dashboard.company') }}" class="{{ request()->routeIs('dashboard.company') ? 'is-active' : '' }}" wire:navigate>
+                <x-icon name="globe" /> <span>{{ __('dashboard.company') }}</span>
+            </a>
         </nav>
 
         <div style="margin-top:auto;display:flex;flex-direction:column;gap:0.5rem">
-            <a href="{{ route('home') }}" target="_blank" class="dash-btn" style="justify-content:center">
+            <a href="{{ route('hotel.home', \App\Models\Hotel::current()) }}" target="_blank" class="dash-btn" style="justify-content:center">
                 <x-icon name="globe" size="15" /> {{ __('dashboard.view_site') }}
             </a>
             <form method="POST" action="{{ route('locale.switch', $locale === 'ar' ? 'en' : 'ar') }}">

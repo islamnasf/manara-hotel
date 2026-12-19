@@ -6,6 +6,7 @@ return [
         'demo_note' => 'This is a demo website built to show the platform. It is not a real hotel.',
     ],
     'nav' => [
+        'group' => 'The group',
         'rooms' => 'Rooms & Suites',
         'about' => 'The hotel',
         'gallery' => 'Gallery',
@@ -80,6 +81,7 @@ return [
     'rooms' => [
         'title' => 'Rooms & Suites',
         'subtitle' => 'Quiet rooms in warm finishes, looking over the city or the Haram.',
+        'beds' => 'Beds',
         'capacity' => 'Sleeps',
         'size' => 'Size',
         'bed' => 'Bed',
@@ -181,5 +183,20 @@ return [
         'close' => 'Close',
         'back' => 'Back',
         'sar' => 'SAR',
+    ],
+
+    'company' => [
+        'group' => 'Hotel group',
+        'our_hotels' => 'Our hotels',
+        'hotels_title' => 'Two hotels, one standard',
+        'hotels_subtitle' => 'Each hotel has its own page and booking, and both are run from one dashboard.',
+        'rooms' => 'rooms',
+        'visit' => 'Visit the site',
+        'explore' => 'Explore our hotels',
+        'about' => 'About the group',
+        'contact' => 'Contact',
+        'hotels_count' => 'hotels in the group',
+        'reception' => 'Front desk around the clock',
+        'empty_text' => 'This group has no published hotels yet. Add one from the dashboard and it will appear here.',
     ],
 ];

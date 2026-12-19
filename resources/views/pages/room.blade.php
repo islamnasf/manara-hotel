@@ -5,7 +5,7 @@
 @section('content')
     <section class="page-head">
         <div class="wrap">
-            <a href="{{ route('rooms.index', ['check_in' => $checkIn->toDateString(), 'check_out' => $checkOut->toDateString()]) }}" class="eyebrow" style="gap:0.4rem">
+            <a href="{{ route('hotel.rooms', ['hotel' => $hotel, 'check_in' => $checkIn->toDateString(), 'check_out' => $checkOut->toDateString()]) }}" class="eyebrow" style="gap:0.4rem">
                 <x-icon name="arrow-right" size="14" /> {{ __('ui.rooms.title') }}
             </a>
             <h1>{{ $room->t('name') }}</h1>
@@ -26,6 +26,7 @@
                 </div>
 
                 <div class="spec-list">
+                    <div class="spec"><x-icon name="bed" /> <span>{{ $room->beds }} {{ __('ui.rooms.beds') }}</span></div>
                     <div class="spec"><x-icon name="users" /> <span>{{ $room->adults }} {{ $room->adults == 1 ? __('ui.booking.adult') : __('ui.rooms.adults') }}@if ($room->children) · {{ $room->children }} {{ $room->children == 1 ? __('ui.booking.child') : __('ui.rooms.children') }}@endif</span></div>
                     @if ($room->size_m2)
                         <div class="spec"><x-icon name="ruler" /> <span>{{ $room->size_m2 }} {{ __('ui.rooms.unit_m2') }}</span></div>
@@ -88,7 +89,7 @@
                                         <small>{{ __('ui.rooms.from') }}</small>
                                         <strong>{{ number_format($other->base_price) }}<em>{{ __('ui.common.sar') }}</em></strong>
                                     </div>
-                                    <a href="{{ route('rooms.show', $other) }}" class="btn btn-outline" style="padding:0.6rem 1rem;font-size:0.84rem">{{ __('ui.rooms.details') }}</a>
+                                    <a href="{{ route('hotel.room', ['hotel' => $hotel, 'room' => $other]) }}" class="btn btn-outline" style="padding:0.6rem 1rem;font-size:0.84rem">{{ __('ui.rooms.details') }}</a>
                                 </div>
                             </div>
                         </article>

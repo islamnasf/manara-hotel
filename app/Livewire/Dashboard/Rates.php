@@ -21,7 +21,7 @@ class Rates extends Component
     public function mount(): void
     {
         $requested = (int) request()->query('room');
-        $this->roomId = $requested ?: (int) Room::query()->orderBy('sort_order')->value('id');
+        $this->roomId = $requested ?: (int) Room::query()->where('hotel_id', \App\Models\Hotel::current()->id)->orderBy('sort_order')->value('id');
         $this->blank();
     }
 
@@ -111,7 +111,7 @@ class Rates extends Component
 
     public function render()
     {
-        $rooms = Room::query()->orderBy('sort_order')->orderBy('id')->get();
+        $rooms = Room::query()->where('hotel_id', \App\Models\Hotel::current()->id)->orderBy('sort_order')->orderBy('id')->get();
         $room = $rooms->firstWhere('id', $this->roomId) ?? $rooms->first();
 
         $periods = $room

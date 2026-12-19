@@ -2,7 +2,7 @@
     <div class="dash-top">
         <h1>{{ __('dashboard.hotel') }}</h1>
         <div style="display:flex;gap:0.5rem">
-            <a href="{{ route('home') }}" target="_blank" class="dash-btn">{{ __('dashboard.view_site') }}</a>
+            <a href="{{ route('hotel.home', \App\Models\Hotel::current()) }}" target="_blank" class="dash-btn">{{ __('dashboard.view_site') }}</a>
             <button type="submit" form="hotel-form" class="dash-btn dash-btn-gold" wire:loading.attr="disabled">
                 <span wire:loading.remove wire:target="save,hero,galleryUploads">{{ __('ui.common.save') }}</span>
                 <span wire:loading wire:target="save,hero,galleryUploads">…</span>

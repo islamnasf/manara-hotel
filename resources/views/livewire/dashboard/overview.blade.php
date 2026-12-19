@@ -5,10 +5,10 @@
             <p style="font-size:0.84rem;color:#8d867a;margin:0.2rem 0 0">{{ $hotel->t('name') }} · {{ $hotel->t('city') }}</p>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
-            <button type="button" class="dash-btn" data-copy="{{ route('home') }}" data-copied-label="{{ __('dashboard.copied') }}">
+            <button type="button" class="dash-btn" data-copy="{{ route('hotel.home', \App\Models\Hotel::current()) }}" data-copied-label="{{ __('dashboard.copied') }}">
                 <x-icon name="copy" size="15" /> {{ __('dashboard.copy_link') }}
             </button>
-            <a href="{{ route('home') }}" target="_blank" class="dash-btn dash-btn-gold">
+            <a href="{{ route('hotel.home', \App\Models\Hotel::current()) }}" target="_blank" class="dash-btn dash-btn-gold">
                 <x-icon name="globe" size="15" /> {{ __('dashboard.view_site') }}
             </a>
         </div>

@@ -16,11 +16,11 @@ class RoomController extends Controller
         private AvailabilityService $availability,
     ) {}
 
-    public function index(Request $request)
+    public function index(Request $request, Hotel $hotel)
     {
         [$checkIn, $checkOut] = $this->dates($request);
 
-        $rooms = $this->availability->roomsWithAvailability($checkIn, $checkOut)
+        $rooms = $this->availability->roomsWithAvailability($hotel, $checkIn, $checkOut)
             ->map(function (array $row) use ($checkIn, $checkOut) {
                 $row['quote'] = $this->pricing->quote($row['room'], $checkIn, $checkOut);
 
@@ -28,7 +28,8 @@ class RoomController extends Controller
             });
 
         return view('pages.rooms', [
-            'hotel' => Hotel::single(),
+            'hotel' => $hotel,
+            'company' => $hotel->company,
             'rooms' => $rooms,
             'checkIn' => $checkIn,
             'checkOut' => $checkOut,
@@ -37,9 +38,9 @@ class RoomController extends Controller
         ]);
     }
 
-    public function show(Request $request, Room $room)
+    public function show(Request $request, Hotel $hotel, Room $room)
     {
-        abort_unless($room->is_active, 404);
+        abort_unless($room->is_active && $room->hotel_id === $hotel->id, 404);
 
         [$checkIn, $checkOut] = $this->dates($request);
 
@@ -48,7 +49,8 @@ class RoomController extends Controller
         $nextNights = array_slice($this->pricing->quote($room, today(), today()->addDays(10))['nights'], 0, 10);
 
         return view('pages.room', [
-            'hotel' => Hotel::single(),
+            'hotel' => $hotel,
+            'company' => $hotel->company,
             'room' => $room,
             'quote' => $quote,
             'available' => $available,
@@ -57,13 +59,10 @@ class RoomController extends Controller
             'checkOut' => $checkOut,
             'adults' => (int) $request->query('adults', 2),
             'children' => (int) $request->query('children', 0),
-            'otherRooms' => Room::query()->active()->whereKeyNot($room->id)->orderBy('sort_order')->limit(3)->get(),
+            'otherRooms' => $hotel->rooms()->where('is_active', true)->whereKeyNot($room->id)->limit(3)->get(),
         ]);
     }
 
-    /**
-     * @return array{0: Carbon, 1: Carbon}
-     */
     private function dates(Request $request): array
     {
         $checkIn = $this->parseDate($request->query('check_in')) ?? today()->addDay();

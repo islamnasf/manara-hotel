@@ -119,4 +119,18 @@ return [
     'next_month' => 'Next month',
     'legend' => 'Legend',
     'demo_note' => 'Demo account: the data is rebuilt every 24 hours.',
+
+    'company' => 'Group profile',
+    'switch_hotel' => 'Current hotel',
+    'hotel_group' => 'Group',
+    'company_name_ar' => 'Group name (Arabic)',
+    'company_name_en' => 'Group name (English)',
+    'company_tagline_ar' => 'Tagline (Arabic)',
+    'company_tagline_en' => 'Tagline (English)',
+    'company_description_ar' => 'Group description (Arabic)',
+    'company_description_en' => 'Group description (English)',
+    'company_logo' => 'Group logo',
+    'company_hotels' => 'Hotels in the group',
+    'open_hotel' => 'Open this hotel in the dashboard',
+    'beds' => 'Beds',
 ];

@@ -63,9 +63,14 @@
                     <p style="font-size:0.78rem;color:var(--ink-mute);margin-top:0.6rem;text-align:center">{{ __('ui.booking.whatsapp_help') }}</p>
                 @endif
 
+                <details style="margin-top:1.2rem;border:1px solid var(--line);border-radius:12px;padding:0.8rem 1rem;background:var(--bg)">
+                    <summary style="cursor:pointer;font-size:0.84rem;color:var(--ink-soft)">{{ __('ui.booking.whatsapp_help') }}</summary>
+                    <pre dir="auto" style="white-space:pre-wrap;font-family:inherit;font-size:0.82rem;color:var(--ink-mute);margin:0.7rem 0 0;line-height:1.7">{{ $booking->whatsappMessage($hotel) }}</pre>
+                </details>
+
                 <div style="display:flex;gap:0.6rem;justify-content:center;margin-top:1.6rem;flex-wrap:wrap">
-                    <a href="{{ route('home') }}" class="btn btn-outline" style="padding:0.7rem 1.2rem;font-size:0.86rem">{{ __('ui.booking.back_home') }}</a>
-                    <a href="{{ route('rooms.index') }}" class="btn btn-outline" style="padding:0.7rem 1.2rem;font-size:0.86rem">{{ __('ui.booking.view_rooms') }}</a>
+                    <a href="{{ route('hotel.home', $hotel) }}" class="btn btn-outline" style="padding:0.7rem 1.2rem;font-size:0.86rem">{{ __('ui.booking.back_home') }}</a>
+                    <a href="{{ route('hotel.rooms', $hotel) }}" class="btn btn-outline" style="padding:0.7rem 1.2rem;font-size:0.86rem">{{ __('ui.booking.view_rooms') }}</a>
                 </div>
 
                 <p style="font-size:0.76rem;color:var(--ink-mute);margin-top:1.4rem;text-align:center">{{ __('ui.booking.policy_note') }}</p>

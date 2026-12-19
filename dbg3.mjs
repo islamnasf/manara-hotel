@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage();
+const posts = [];
+p.on('request', r => { if (r.method() === 'POST') posts.push(r.url()); });
+await p.goto('http://127.0.0.1:8000/rooms/1', { waitUntil: 'load' });
+await p.waitForTimeout(2500);
+console.log('components', await p.evaluate(() => window.Livewire.all().length));
+console.log('wire keys', await p.evaluate(() => { const el = document.querySelector('[wire\\:id]'); return el ? Object.keys(el).slice(0,5) : 'none'; }));
+await p.fill('#bf-in', '2026-12-24');
+await p.waitForTimeout(2000);
+console.log('posts', posts);
+console.log('quote now', (await p.locator('.quote-box').innerText()).replace(/\n/g,' | ').slice(0,120));
+const html = await p.content();
+console.log('has wire:model live?', /wire:model\.live="checkIn"/.test(html));
+await b.close();

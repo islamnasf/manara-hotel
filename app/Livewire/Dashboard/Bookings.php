@@ -58,7 +58,8 @@ class Bookings extends Component
 
     public function render()
     {
-        $query = Booking::query()->with('room')->orderByDesc('check_in');
+        $hotelId = \App\Models\Hotel::current()->id;
+        $query = Booking::query()->with('room')->whereHas('room', fn ($q) => $q->where('hotel_id', $hotelId))->orderByDesc('check_in');
 
         if (in_array($this->status, ['pending', 'confirmed', 'cancelled', 'completed'], true)) {
             $query->where('status', $this->status);
@@ -76,11 +77,11 @@ class Bookings extends Component
         return view('livewire.dashboard.bookings', [
             'bookings' => $query->paginate(12),
             'counts' => [
-                'all' => Booking::query()->count(),
-                'pending' => Booking::query()->where('status', 'pending')->count(),
-                'confirmed' => Booking::query()->where('status', 'confirmed')->count(),
-                'cancelled' => Booking::query()->where('status', 'cancelled')->count(),
-                'completed' => Booking::query()->where('status', 'completed')->count(),
+                'all' => Booking::query()->whereHas('room', fn ($q) => $q->where('hotel_id', $hotelId))->count(),
+                'pending' => Booking::query()->whereHas('room', fn ($q) => $q->where('hotel_id', $hotelId))->where('status', 'pending')->count(),
+                'confirmed' => Booking::query()->whereHas('room', fn ($q) => $q->where('hotel_id', $hotelId))->where('status', 'confirmed')->count(),
+                'cancelled' => Booking::query()->whereHas('room', fn ($q) => $q->where('hotel_id', $hotelId))->where('status', 'cancelled')->count(),
+                'completed' => Booking::query()->whereHas('room', fn ($q) => $q->where('hotel_id', $hotelId))->where('status', 'completed')->count(),
             ],
         ])->title(__('dashboard.bookings'));
     }
